@@ -5,7 +5,7 @@
     <link>https://harryccliu.github.io/family-voice-bookshelf/s/njgfr7m5fvxb9n45dwektk2z/</link>
     <description>《明朝那些事兒》由家聲書屋以家人聲音溫馨錄製，專為長輩打造的有聲小說頻道。</description>
     <language>zh-tw</language>
-    <lastBuildDate>Mon, 30 Nov 2026 09:05:56 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 09:54:20 +0000</lastBuildDate>
     <atom:link href="https://harryccliu.github.io/family-voice-bookshelf/s/njgfr7m5fvxb9n45dwektk2z/books/a2c7ddd65ba7/feed.xml" rel="self" type="application/rss+xml" />
     <itunes:author>當年明月</itunes:author>
     <itunes:summary>《明朝那些事兒》由家聲書屋以家人聲音溫馨錄製，專為長輩打造的有聲小說頻道。</itunes:summary>
@@ -35,6 +35,16 @@
       <itunes:episode>2</itunes:episode>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:duration>00:24:17</itunes:duration>
+    </item>
+    <item>
+      <title>第 8 集：第六章　救出韓林兒</title>
+      <guid isPermaLink="false">familyvoice-a2c7ddd65ba7-2bd792eed12c</guid>
+      <pubDate>Mon, 30 Nov 2026 09:22:14 +0000</pubDate>
+      <description>《明朝那些事兒》第 8 集 — 第六章　救出韓林兒</description>
+      <enclosure url="https://github.com/harryccliu/family-voice-bookshelf/releases/download/book-a2c7ddd6/book_a2c7ddd6_ep_008.mp3" length="9629823" type="audio/mpeg" />
+      <itunes:episode>8</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:duration>00:20:04</itunes:duration>
     </item>
     <item>
       <title>第 9 集：第七章　鋼鐵戰士朱文正（上）</title>
