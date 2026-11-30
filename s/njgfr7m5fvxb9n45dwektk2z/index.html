@@ -7,7 +7,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="家聲書屋" />
   <meta name="theme-color" content="#121417" />
-  <title>家聲書屋・長輩收聽書櫃</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <title>家聲書屋・有聲書房</title>
   <style>
     :root {
       --bg: #121417;
@@ -489,6 +492,12 @@
     }, 3000);
 
     fetchCatalog();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
