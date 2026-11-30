@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="家聲書屋" />
+  <meta name="theme-color" content="#121417" />
+  <title>家聲書屋・長輩收聽書櫃</title>
+  <style>
+    :root {
+      --bg: #121417;
+      --card: #1d2127;
+      --card-border: #333b47;
+      --accent: #facc15;
+      --accent-text: #111317;
+      --text: #fefce8;
+      --muted: #cbd5e1;
+      --green: #4ade80;
+      --blue: #38bdf8;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 18px 14px 48px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+      line-height: 1.45;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    header {
+      text-align: center;
+      padding: 8px 0 18px;
+      border-bottom: 2px solid var(--card-border);
+      margin-bottom: 20px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 40px;
+      color: var(--accent);
+      letter-spacing: 2px;
+    }
+    header p {
+      margin: 8px 0 0;
+      font-size: 24px;
+      color: var(--muted);
+    }
+    .btn {
+      width: 100%;
+      min-height: 98px;
+      border: 3px solid transparent;
+      border-radius: 22px;
+      font-size: 32px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+      transition: transform 0.08s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: #fef08a;
+    }
+    .btn-secondary {
+      background: #272d36;
+      color: var(--text);
+      border-color: #4b5563;
+    }
+    .btn-green {
+      background: #166534;
+      color: #f0fdf4;
+      border-color: var(--green);
+    }
+    .btn-back {
+      min-height: 80px;
+      font-size: 28px;
+      margin-bottom: 18px;
+    }
+    .resume-box {
+      background: #232011;
+      border: 4px solid var(--accent);
+      border-radius: 24px;
+      padding: 20px;
+      margin-bottom: 26px;
+    }
+    .resume-label {
+      font-size: 24px;
+      color: #fde047;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    .resume-title {
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      color: #fff;
+    }
+    .section-title {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 24px 0 14px;
+    }
+    .book-card {
+      background: var(--card);
+      border: 3px solid var(--card-border);
+      border-radius: 22px;
+      padding: 22px;
+      margin-bottom: 18px;
+      cursor: pointer;
+    }
+    .book-card:active { border-color: var(--accent); }
+    .book-title {
+      font-size: 34px;
+      font-weight: 900;
+      color: #ffffff;
+      margin: 0 0 8px;
+    }
+    .book-meta {
+      font-size: 24px;
+      color: var(--muted);
+    }
+    .ep-card {
+      background: var(--card);
+      border: 3px solid var(--card-border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      min-height: 98px;
+    }
+    .ep-card.playing {
+      border-color: var(--accent);
+      background: #272414;
+    }
+    .ep-name { font-size: 28px; font-weight: 800; color: #fff; }
+    .ep-dur { font-size: 24px; color: var(--accent); white-space: nowrap; font-weight: 700; }
+    .player-panel {
+      background: var(--card);
+      border: 4px solid var(--accent);
+      border-radius: 26px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    .now-book { font-size: 24px; color: var(--muted); margin-bottom: 6px; }
+    .now-ep { font-size: 34px; font-weight: 900; color: var(--accent); margin-bottom: 18px; }
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 26px;
+      font-weight: 700;
+      color: #fff;
+      margin: 10px 0 18px;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 28px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .controls-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .controls-grid .full { grid-column: 1 / -1; }
+    .speed-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .speed-btn {
+      min-height: 76px;
+      font-size: 24px;
+      font-weight: 800;
+      border-radius: 16px;
+      border: 3px solid #4b5563;
+      background: #272d36;
+      color: #fff;
+      cursor: pointer;
+    }
+    .speed-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: #fef08a;
+    }
+    .empty {
+      text-align: center;
+      font-size: 28px;
+      color: var(--muted);
+      padding: 40px 16px;
+      background: var(--card);
+      border-radius: 20px;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>📖 家聲書屋</h1>
+      <p>家人的聲音・陪您輕鬆聽好書</p>
+    </header>
+
+    <!-- View 1: Bookshelf Home -->
+    <section id="view-home">
+      <div id="resume-box" class="resume-box hidden">
+        <div class="resume-label">上次聽到這裡：</div>
+        <div id="resume-title" class="resume-title"></div>
+        <button id="btn-resume" class="btn btn-primary">▶ 繼續收聽</button>
+      </div>
+
+      <div class="section-title">選擇您想聽的書：</div>
+      <div id="books-list"></div>
+    </section>
+
+    <!-- View 2: Book Episodes -->
+    <section id="view-book" class="hidden">
+      <button class="btn btn-secondary btn-back" onclick="showHome()">⬅ 回到書櫃</button>
+      <div id="book-header-title" class="section-title" style="margin-top:0;"></div>
+      <div id="episodes-list"></div>
+    </section>
+
+    <!-- View 3: Giant Player -->
+    <section id="view-player" class="hidden">
+      <button class="btn btn-secondary btn-back" onclick="backToBook()">⬅ 回到集數列表</button>
+
+      <div class="player-panel">
+        <div id="now-book" class="now-book"></div>
+        <div id="now-ep" class="now-ep"></div>
+
+        <audio id="audio" preload="metadata" playsinline></audio>
+
+        <input id="seek-bar" type="range" min="0" max="100" value="0" step="1" aria-label="播放進度" />
+        <div class="time-row">
+          <span id="cur-time">00:00</span>
+          <span id="tot-time">00:00</span>
+        </div>
+
+        <div class="controls-grid">
+          <button id="btn-play-pause" class="btn btn-primary full" onclick="togglePlay()">▶ 開始播放</button>
+          <button class="btn btn-secondary" onclick="rewind30()">⏪ 倒退 30 秒</button>
+          <button class="btn btn-green" onclick="playNextEpisode()">⏩ 下一集</button>
+        </div>
+
+        <div class="section-title" style="font-size:24px; margin:20px 0 10px;">調整說話速度：</div>
+        <div class="speed-row">
+          <button class="speed-btn" data-speed="0.85" onclick="setSpeed(0.85)">較慢 0.85x</button>
+          <button class="speed-btn active" data-speed="0.92" onclick="setSpeed(0.92)">舒適 0.92x</button>
+          <button class="speed-btn" data-speed="1.0" onclick="setSpeed(1.0)">正常 1.0x</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "familyvoice_elder_state_v1";
+    let catalog = { books: [] };
+    let currentBook = null;
+    let currentEpIndex = -1;
+    let savedSpeed = 0.92;
+
+    const audio = document.getElementById("audio");
+    const seekBar = document.getElementById("seek-bar");
+    const curTimeEl = document.getElementById("cur-time");
+    const totTimeEl = document.getElementById("tot-time");
+    const playPauseBtn = document.getElementById("btn-play-pause");
+
+    function fmtTime(sec) {
+      if (!isFinite(sec) || sec < 0) return "00:00";
+      const s = Math.floor(sec);
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+    }
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      } catch {
+        return null;
+      }
+    }
+
+    function saveState() {
+      if (!currentBook || currentEpIndex < 0) return;
+      const ep = currentBook.episodes[currentEpIndex];
+      if (!ep) return;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        bookId: currentBook.id,
+        bookTitle: currentBook.title,
+        epId: ep.id,
+        epTitle: `第 ${ep.ep_number} 集：${ep.title}`,
+        time: Math.floor(audio.currentTime || 0),
+        speed: savedSpeed,
+        updatedAt: Date.now()
+      }));
+    }
+
+    async function fetchCatalog() {
+      // Works both on local server (/elder/catalog.json) and GitHub Pages (./catalog.json)
+      const candidates = ["./catalog.json", "/elder/catalog.json", "/api/elder/catalog"];
+      for (const url of candidates) {
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          if (res.ok) {
+            catalog = await res.json();
+            renderHome();
+            return;
+          }
+        } catch {}
+      }
+      document.getElementById("books-list").innerHTML =
+        '<div class="empty">目前尚未找到書單資料，請確認網路連線或請家人重新發佈。</div>';
+    }
+
+    function renderHome() {
+      const state = loadState();
+      const resumeBox = document.getElementById("resume-box");
+      if (state && catalog.books.some(b => b.id === state.bookId)) {
+        savedSpeed = state.speed || 0.92;
+        document.getElementById("resume-title").textContent =
+          `《${state.bookTitle}》${state.epTitle}（${fmtTime(state.time)}）`;
+        document.getElementById("btn-resume").onclick = () => resumeLast(state);
+        resumeBox.classList.remove("hidden");
+      } else {
+        resumeBox.classList.add("hidden");
+      }
+
+      const list = document.getElementById("books-list");
+      const booksWithEps = (catalog.books || []).filter(b => (b.episodes || []).length > 0);
+      if (!booksWithEps.length) {
+        list.innerHTML = '<div class="empty">書櫃裡還沒有完成的有聲書喔！<br>請家人製作完成後就會顯示在這裡。</div>';
+        return;
+      }
+
+      list.innerHTML = booksWithEps.map(b => `
+        <div class="book-card" onclick="openBook('${b.id}')">
+          <div class="book-title">📘 ${escapeHtml(b.title)}</div>
+          <div class="book-meta">${b.author ? "作者：" + escapeHtml(b.author) + " ・ " : ""}共 ${b.episodes.length} 集</div>
+        </div>
+      `).join("");
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function showHome() {
+      audio.pause();
+      saveState();
+      document.getElementById("view-home").classList.remove("hidden");
+      document.getElementById("view-book").classList.add("hidden");
+      document.getElementById("view-player").classList.add("hidden");
+      renderHome();
+    }
+
+    function openBook(bookId) {
+      currentBook = (catalog.books || []).find(b => b.id === bookId);
+      if (!currentBook) return;
+      document.getElementById("book-header-title").textContent = `📘 ${currentBook.title}`;
+      const list = document.getElementById("episodes-list");
+      list.innerHTML = currentBook.episodes.map((ep, idx) => `
+        <div class="ep-card" onclick="playEpisode(${idx}, 0)">
+          <div class="ep-name">第 ${ep.ep_number} 集・${escapeHtml(ep.title)}</div>
+          <div class="ep-dur">${fmtTime(ep.duration_sec)}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("view-home").classList.add("hidden");
+      document.getElementById("view-player").classList.add("hidden");
+      document.getElementById("view-book").classList.remove("hidden");
+    }
+
+    function backToBook() {
+      audio.pause();
+      saveState();
+      if (currentBook) openBook(currentBook.id);
+      else showHome();
+    }
+
+    function resumeLast(state) {
+      const book = (catalog.books || []).find(b => b.id === state.bookId);
+      if (!book) return;
+      currentBook = book;
+      const idx = book.episodes.findIndex(e => e.id === state.epId);
+      playEpisode(idx >= 0 ? idx : 0, state.time || 0);
+    }
+
+    function playEpisode(idx, startSec = 0) {
+      if (!currentBook || !currentBook.episodes[idx]) return;
+      currentEpIndex = idx;
+      const ep = currentBook.episodes[idx];
+
+      document.getElementById("now-book").textContent = `《${currentBook.title}》`;
+      document.getElementById("now-ep").textContent = `第 ${ep.ep_number} 集：${ep.title}`;
+
+      document.getElementById("view-home").classList.add("hidden");
+      document.getElementById("view-book").classList.add("hidden");
+      document.getElementById("view-player").classList.remove("hidden");
+
+      audio.src = ep.audio_url;
+      audio.playbackRate = savedSpeed;
+      updateSpeedButtons();
+
+      audio.onloadedmetadata = () => {
+        totTimeEl.textContent = fmtTime(audio.duration);
+        seekBar.max = Math.floor(audio.duration || 100);
+        if (startSec > 0 && startSec < (audio.duration - 2)) {
+          audio.currentTime = startSec;
+        }
+        audio.play().catch(() => {});
+      };
+      audio.load();
+    }
+
+    function togglePlay() {
+      if (audio.paused) {
+        audio.play().catch(() => {});
+      } else {
+        audio.pause();
+        saveState();
+      }
+    }
+
+    function rewind30() {
+      audio.currentTime = Math.max(0, (audio.currentTime || 0) - 30);
+      saveState();
+    }
+
+    function playNextEpisode() {
+      if (!currentBook) return;
+      if (currentEpIndex + 1 < currentBook.episodes.length) {
+        playEpisode(currentEpIndex + 1, 0);
+      } else {
+        alert("這已經是最後一集囉！");
+      }
+    }
+
+    function setSpeed(spd) {
+      savedSpeed = spd;
+      audio.playbackRate = spd;
+      updateSpeedButtons();
+      saveState();
+    }
+
+    function updateSpeedButtons() {
+      document.querySelectorAll(".speed-btn").forEach(btn => {
+        btn.classList.toggle("active", Math.abs(parseFloat(btn.dataset.speed) - savedSpeed) < 0.01);
+      });
+    }
+
+    audio.addEventListener("play", () => {
+      playPauseBtn.textContent = "⏸ 暫停播放";
+    });
+    audio.addEventListener("pause", () => {
+      playPauseBtn.textContent = "▶ 繼續播放";
+    });
+    audio.addEventListener("timeupdate", () => {
+      curTimeEl.textContent = fmtTime(audio.currentTime);
+      seekBar.value = Math.floor(audio.currentTime || 0);
+    });
+    audio.addEventListener("ended", () => {
+      if (currentBook && currentEpIndex + 1 < currentBook.episodes.length) {
+        playEpisode(currentEpIndex + 1, 0);
+      }
+    });
+    seekBar.addEventListener("input", () => {
+      audio.currentTime = Number(seekBar.value);
+    });
+
+    // Save progress every 3 seconds
+    setInterval(() => {
+      if (!audio.paused) saveState();
+    }, 3000);
+
+    fetchCatalog();
+  </script>
+</body>
+</html>
