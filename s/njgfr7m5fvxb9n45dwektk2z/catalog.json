@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T11:33:13.243139+00:00",
+  "updated_at": "2026-12-01T07:09:17.294564+00:00",
   "books": [
     {
       "id": "a2c7ddd65ba7",
@@ -24,11 +24,25 @@
           "audio_url": "https://github.com/harryccliu/family-voice-bookshelf/releases/download/book-a2c7ddd6/book_a2c7ddd6_ep_002.mp3"
         },
         {
+          "id": "a412ac70684f",
+          "ep_number": 3,
+          "title": "第三章　就從這裡起步吧",
+          "duration_sec": 1523.8,
+          "audio_url": "https://github.com/harryccliu/family-voice-bookshelf/releases/download/book-a2c7ddd6/book_a2c7ddd6_ep_003.mp3"
+        },
+        {
           "id": "c0a08cb50624",
           "ep_number": 4,
           "title": "第四章　兩個鄰居（上）",
           "duration_sec": 1166.71,
           "audio_url": "https://github.com/harryccliu/family-voice-bookshelf/releases/download/book-a2c7ddd6/book_a2c7ddd6_ep_004.mp3"
+        },
+        {
+          "id": "99494937f319",
+          "ep_number": 5,
+          "title": "第四章　兩個鄰居（下）",
+          "duration_sec": 1214.69,
+          "audio_url": "https://github.com/harryccliu/family-voice-bookshelf/releases/download/book-a2c7ddd6/book_a2c7ddd6_ep_005.mp3"
         },
         {
           "id": "2bd792eed12c",
